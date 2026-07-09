@@ -4,6 +4,12 @@
         var(--surface);
 }
 
+.section-angular {
+    background:
+        linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(246, 241, 234, 0.96)),
+        var(--surface);
+}
+
 .section-html {
     background:
         linear-gradient(180deg, rgba(255, 252, 247, 0.96), rgba(248, 242, 234, 0.96)),
@@ -28,6 +34,10 @@
 
 .semantic-card {
     border-left: 0.35rem solid var(--navy);
+}
+
+.angular-card {
+    border-top: 0.35rem solid var(--navy);
 }
 
 .measure-card {

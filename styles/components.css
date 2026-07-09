@@ -26,6 +26,7 @@
 .semantic-card h4,
 .measure-card h4,
 .comparison-card h4,
+.angular-card h4,
 .demo-card h4,
 .reference-card h3 {
     margin: 0;
@@ -59,6 +60,7 @@
 .semantic-card p,
 .measure-card p,
 .comparison-card p,
+.angular-card p,
 .demo-card p,
 .reference-card p,
 .reference-list li,
@@ -81,7 +83,8 @@
 .stat-number,
 .demo-keyframe-badge,
 .demo-button,
-.demo-transform-box {
+.demo-transform-box,
+.angular-select-button {
     font-weight: 700;
 }
 
@@ -116,6 +119,7 @@
 .semantic-card,
 .measure-card,
 .comparison-card,
+.angular-card,
 .demo-card,
 .reference-card,
 .stat-card {
@@ -224,6 +228,7 @@
 .semantic-card,
 .measure-card,
 .comparison-card,
+.angular-card,
 .demo-card {
     transition:
         transform var(--transition-base),
@@ -234,6 +239,7 @@
 .semantic-card:hover,
 .measure-card:hover,
 .comparison-card:hover,
+.angular-card:hover,
 .demo-card:hover {
     transform: translateY(-0.2rem);
     border-color: rgba(32, 58, 95, 0.18);
@@ -243,6 +249,7 @@
 .semantic-card h4,
 .measure-card h4,
 .comparison-card h4,
+.angular-card h4,
 .demo-card h4,
 .news-card h3,
 .hero-card h3,
@@ -252,6 +259,7 @@
 }
 
 .measure-card code,
+.angular-card .code-sample,
 .panel .code-sample {
     display: inline-block;
     margin-top: 0.6rem;
@@ -319,6 +327,58 @@
     margin-top: 1rem;
     min-height: 3.6rem;
     border-radius: 1rem;
+}
+
+.angular-select-button {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(18, 36, 61, 0.14);
+    border-radius: 999px;
+    color: var(--navy-strong);
+    background: rgba(18, 36, 61, 0.05);
+    cursor: pointer;
+    transition:
+        transform var(--transition-base),
+        background-color var(--transition-base),
+        color var(--transition-base),
+        border-color var(--transition-base);
+}
+
+.angular-select-button:hover,
+.angular-select-button:focus-visible,
+.angular-select-button.is-active {
+    border-color: var(--navy);
+    color: var(--surface);
+    background: var(--navy);
+    transform: translateY(-0.08rem);
+}
+
+.binding-panel {
+    margin-top: 1.15rem;
+}
+
+.binding-demo-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.binding-demo-grid > div {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgba(18, 36, 61, 0.08);
+    border-radius: var(--radius-sm);
+    background: rgba(18, 36, 61, 0.04);
+}
+
+.binding-demo-grid h4 {
+    margin: 0 0 0.5rem;
+    color: var(--navy-strong);
+}
+
+.binding-demo-grid p {
+    margin-bottom: 0;
 }
 
 .demo-button {

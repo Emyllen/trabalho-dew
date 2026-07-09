@@ -1,0 +1,64 @@
+<section id="angular" class="section section-angular" aria-labelledby="titulo-angular">
+  <app-section-heading
+    eyebrow="Angular"
+    title="Conceitos iniciais aplicados no projeto"
+    titleId="titulo-angular"
+    description="A atividade pede que os conceitos básicos do framework apareçam no próprio projeto. Esta seção aponta onde cada conceito foi implementado e mostra exemplos reais da migração."
+  ></app-section-heading>
+
+  <div class="subsection-heading">
+    <h3>Mapa dos conceitos exigidos</h3>
+    <p>Cada card relaciona um conceito da atividade com uma implementação concreta no código.</p>
+  </div>
+
+  <div class="card-grid angular-grid">
+    @for (concept of angularConcepts; track concept.slug) {
+      <article class="angular-card">
+        <span class="card-label">{{ concept.label }}</span>
+        <h4>{{ concept.title }}</h4>
+        <p>{{ concept.description }}</p>
+
+        <ul class="checklist">
+          <li><strong>Implementação:</strong> {{ concept.implementation }}</li>
+          <li>
+            <strong>Arquivo:</strong> <code>{{ concept.file }}</code>
+          </li>
+        </ul>
+
+        <pre class="code-sample"><code>{{ concept.code }}</code></pre>
+
+        <button
+          class="angular-select-button"
+          [class.is-active]="selectedConcept.slug === concept.slug"
+          type="button"
+          (click)="selectConcept(concept.slug)"
+        >
+          Detalhar
+        </button>
+      </article>
+    }
+  </div>
+
+  <article class="panel binding-panel">
+    <span class="card-label">Exemplo de data binding</span>
+    <h3>{{ selectedConcept.title }}</h3>
+    <p>{{ selectedConcept.bindingNote }}</p>
+
+    <div class="binding-demo-grid">
+      <div>
+        <h4>Interpolação</h4>
+        <p>O título acima vem de <code>&#123;&#123; selectedConcept.title &#125;&#125;</code>.</p>
+      </div>
+
+      <div>
+        <h4>Property e class binding</h4>
+        <p>O botão ativo usa <code>[class.is-active]</code> e o menu usa <code>[href]</code>.</p>
+      </div>
+
+      <div>
+        <h4>Event binding</h4>
+        <p>O clique em <strong>Detalhar</strong> executa <code>(click)</code> no componente.</p>
+      </div>
+    </div>
+  </article>
+</section>

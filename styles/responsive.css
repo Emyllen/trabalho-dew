@@ -34,6 +34,8 @@
     .hero-grid,
     .two-column,
     .comparison-grid,
+    .angular-grid,
+    .binding-demo-grid,
     .references-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -84,7 +86,15 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .angular-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .measure-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .binding-demo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
