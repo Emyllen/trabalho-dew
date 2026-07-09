@@ -1,0 +1,111 @@
+<section id="css" class="section section-css" aria-labelledby="titulo-css">
+  <app-section-heading
+    eyebrow="CSS e Layout"
+    title="Medidas, Flexbox, Grid, Mobile First, responsividade e animações"
+    titleId="titulo-css"
+    description="CSS não serve apenas para deixar bonito. Ele organiza o layout, controla comportamento em diferentes telas e ainda pode comunicar interação com transições e animações."
+  ></app-section-heading>
+
+  <div class="subsection-heading">
+    <h3>Medidas fixas e relativas</h3>
+    <p>Escolher a unidade certa influencia legibilidade, adaptação e acessibilidade.</p>
+  </div>
+
+  <div class="card-grid measure-grid">
+    @for (card of measureCards; track card.label) {
+      <article class="measure-card">
+        <span class="card-label">{{ card.label }}</span>
+        <h4>{{ card.title }}</h4>
+        <p>{{ card.description }}</p>
+        <code>{{ card.code }}</code>
+      </article>
+    }
+  </div>
+
+  <article class="panel note-panel">
+    <h3>Quando usar cada tipo?</h3>
+    <p>
+      <strong>Fixas</strong> funcionam bem em detalhes visuais precisos. <strong>Relativas</strong>
+      são melhores para textos, espaçamentos e blocos que precisam se adaptar a celulares, tablets e
+      desktops sem quebrar a leitura.
+    </p>
+  </article>
+
+  <div class="subsection-heading">
+    <h3>Flexbox x Grid</h3>
+    <p>Ambos são importantes, mas não resolvem exatamente o mesmo problema.</p>
+  </div>
+
+  <div class="comparison-grid">
+    @for (card of comparisonCards; track card.title) {
+      <article class="comparison-card">
+        <h4>{{ card.title }}</h4>
+        <p>{{ card.description }}</p>
+        <div [class]="card.title === 'Flexbox' ? 'mini-flex' : 'mini-grid'" aria-hidden="true">
+          @for (item of card.items; track item) {
+            <span>{{ item }}</span>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="content-grid two-column">
+    <article class="panel">
+      <h3>Responsividade e Mobile First</h3>
+      <p>
+        Responsividade é a capacidade do layout se adaptar a diferentes tamanhos de tela. Neste
+        projeto, a base começa pequena, com uma coluna e foco em leitura. Depois, as media queries
+        ampliam a composição para tablets e desktops.
+      </p>
+      <ul class="checklist">
+        <li>Base otimizada para telas pequenas.</li>
+        <li><code>@media (min-width: 48rem)</code> reorganiza colunas e grades.</li>
+        <li><code>@media (min-width: 75rem)</code> amplia densidade e hierarquia visual.</li>
+        <li>Menu, cards e seções crescem sem gerar overflow horizontal.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h3>Meta viewport e imagens responsivas</h3>
+      <p>
+        O uso da meta viewport garante que o navegador renderize a largura correta em dispositivos
+        móveis. Já imagens e mídias devem respeitar o contêiner para não ultrapassar a tela.
+      </p>
+      <pre
+        class="code-sample"
+      ><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+img &#123;
+  max-width: 100%;
+  height: auto;
+&#125;</code></pre>
+    </article>
+  </div>
+
+  <div class="subsection-heading">
+    <h3>Animações em CSS</h3>
+    <p>As demonstrações abaixo mostram transition, transform e keyframes em ação.</p>
+  </div>
+
+  <div class="card-grid demo-grid">
+    @for (demo of demoCards; track demo.title) {
+      <article class="demo-card">
+        <h4>{{ demo.title }}</h4>
+        <p>{{ demo.description }}</p>
+
+        @switch (demo.kind) {
+          @case ('button') {
+            <button class="demo-button" type="button">Passe o mouse ou foque aqui</button>
+          }
+          @case ('transform') {
+            <div class="demo-transform-box" tabindex="0">scale + rotate</div>
+          }
+          @case ('keyframes') {
+            <div class="demo-keyframe-badge">Animação contínua</div>
+          }
+        }
+      </article>
+    }
+  </div>
+</section>

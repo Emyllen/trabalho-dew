@@ -1,0 +1,27 @@
+<section id="referencias" class="section section-references" aria-labelledby="titulo-referencias">
+  <app-section-heading
+    eyebrow="Referências"
+    title="Materiais usados como base para teoria e implementação"
+    titleId="titulo-referencias"
+    description="Esta seção reúne o PDF fornecido na atividade e documentações estáveis para estudo complementar e validação dos conceitos apresentados."
+  ></app-section-heading>
+
+  <div class="references-grid">
+    @for (group of referenceGroups; track group.title) {
+      <article class="reference-card">
+        <h3>{{ group.title }}</h3>
+        <ul class="reference-list">
+          @for (item of group.items; track item.label) {
+            <li>
+              @if (item.href) {
+                <a [href]="item.href" target="_blank" rel="noreferrer">{{ item.label }}</a>
+              } @else {
+                {{ item.label }}
+              }
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

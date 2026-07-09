@@ -1,0 +1,33 @@
+<header class="site-header">
+  <div class="top-ribbon">
+    <p class="ribbon-label">Edição especial do Grupo 6</p>
+    <p class="ribbon-meta"><time datetime="2026-05-22">Maio de 2026</time> | Projeto em Angular</p>
+  </div>
+
+  <div class="brand-row">
+    <div class="brand-copy">
+      <p class="eyebrow">Portal educativo</p>
+      <h1>Clickbait do Bem</h1>
+      <p class="brand-lead">
+        Um portal de notícias fictício que explica <mark>semântica</mark>,
+        <mark>acessibilidade</mark>, <mark>responsividade</mark> e <mark>animações</mark> com
+        exemplos aplicados na própria interface.
+      </p>
+    </div>
+
+    <aside class="header-stats" aria-label="Resumo do projeto">
+      @for (stat of headerStats; track stat.text) {
+        <article class="stat-card">
+          <span class="stat-number">{{ stat.value }}</span>
+          <p>{{ stat.text }}</p>
+        </article>
+      }
+    </aside>
+  </div>
+
+  <nav class="main-nav" aria-label="Seções principais">
+    @for (item of navItems; track item.href) {
+      <a [href]="item.href">{{ item.label }}</a>
+    }
+  </nav>
+</header>

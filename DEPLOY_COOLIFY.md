@@ -1,26 +1,25 @@
 # Deploy no Coolify com Nixpacks
 
-Este repositório já está preparado para deploy estático no Coolify usando `Nixpacks`.
+Este repositório agora usa Angular e continua preparado para deploy estático no Coolify usando `Nixpacks`.
 
 ## Arquivos de deploy
 
 - `nixpacks.toml`
-  Gera uma pasta `dist/` durante o build, copiando:
-  - `index.html`
-  - `styles/`
-  - arquivos estáticos na raiz, como PDFs e imagens
+  Instala as dependências com `npm ci` e executa `npm run build`.
+- `angular.json`
+  Carrega os estilos globais da pasta `styles/` e copia o PDF da atividade para o build final.
 - `.gitignore`
-  Ignora `dist/`, que é apenas artefato de build
+  Ignora `dist/`, `node_modules/` e cache local do Angular.
 
 ## Configuração recomendada no Coolify
 
 1. `Build Pack`: `Nixpacks`
 2. `Base Directory`: `/`
 3. Ativar `Is it a static site?`
-4. `Publish Directory`: `/dist`
+4. `Publish Directory`: `/dist/trabalho-dew/browser`
 
 ## Observações
 
-- Como o site é HTML/CSS puro, não existe etapa de instalação de dependências.
-- O PDF referenciado na página também entra em `dist/`, então o link continua funcionando no deploy.
-- Se você criar novas pastas de assets fora de `styles/`, prefira usar nomes como `assets/`, `img/`, `images/` ou `public/`, porque elas já estão cobertas pelo build.
+- Como o site agora é Angular, o deploy precisa rodar `npm ci` antes do build.
+- O PDF referenciado na página também entra no build final, então o link continua funcionando no deploy.
+- Se você criar novos assets, coloque-os em `public/` ou adicione a origem em `angular.json`.
