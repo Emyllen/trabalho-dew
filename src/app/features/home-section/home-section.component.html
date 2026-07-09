@@ -1,0 +1,39 @@
+<section id="home" class="section section-home" aria-labelledby="titulo-home">
+  <app-section-heading
+    eyebrow="Abertura"
+    title="O que esta etapa demonstra"
+    titleId="titulo-home"
+    description="A proposta agora é reaproveitar o projeto anterior e mostrar os principais conceitos iniciais do Angular aplicados em uma interface real."
+  ></app-section-heading>
+
+  <div class="hero-grid">
+    <app-info-card
+      cardClass="hero-card spotlight-card"
+      label="Resumo rápido"
+      title="Do HTML/CSS estático para uma aplicação Angular"
+      description="Esta página mantém a estrutura semântica, a responsividade e as animações da etapa anterior, mas reorganiza o código em componentes standalone, templates e dados tipados."
+    >
+      <app-tag-list ariaLabel="Conceitos abordados" [tags]="heroTags"></app-tag-list>
+    </app-info-card>
+
+    <aside class="hero-card plan-card">
+      <span class="card-label">Roteiro da apresentação</span>
+      <ol class="flow-list">
+        @for (step of planSteps; track step) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </aside>
+  </div>
+
+  <div class="news-grid" aria-label="Destaques do projeto">
+    @for (card of newsCards; track card.title) {
+      <app-info-card
+        cardClass="news-card"
+        [label]="card.label"
+        [title]="card.title"
+        [description]="card.description"
+      ></app-info-card>
+    }
+  </div>
+</section>

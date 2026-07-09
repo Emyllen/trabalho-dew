@@ -1,0 +1,13 @@
+<article [class]="cardClass">
+  @if (label) {
+    <span class="card-label">{{ label }}</span>
+  }
+
+  <h3>{{ title }}</h3>
+
+  @if (description) {
+    <p>{{ description }}</p>
+  }
+
+  <ng-content></ng-content>
+</article>
